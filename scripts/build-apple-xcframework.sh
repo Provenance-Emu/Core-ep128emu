@@ -62,6 +62,9 @@ for spec in 'iphoneos arm64-apple-ios17.0 ios' \
     'iphonesimulator arm64-apple-ios17.0-simulator ios-simulator-arm64' \
     'appletvos arm64-apple-tvos17.0 tvos' \
     'appletvsimulator arm64-apple-tvos17.0-simulator tvos-simulator-arm64' \
+    'macosx arm64-apple-ios17.0-macabi maccatalyst' \
+    'xros arm64-apple-xros1.0 xros' \
+    'xrsimulator arm64-apple-xros1.0-simulator xros-simulator' \
     'macosx arm64-apple-macos14.0 macos-arm64' \
     'macosx x86_64-apple-macos14.0 macos-x86_64' \
     'iphonesimulator x86_64-apple-ios17.0-simulator ios-simulator-x86_64' \
@@ -69,11 +72,11 @@ for spec in 'iphoneos arm64-apple-ios17.0 ios' \
     read -r sdk triple slice <<< "$spec"
     build_slice "$sdk" "$triple" "$slice"
 done
-for slice in ios-simulator tvos-simulator macos; do
+for slice in ios-simulator tvos-simulator macos maccatalyst xros xros-simulator; do
     mkdir "$slice"
     xcrun lipo -create "$slice-arm64/libep128emu.a" "$slice-x86_64/libep128emu.a" -output "$slice/libep128emu.a"
 done
-for slice in ios ios-simulator tvos tvos-simulator macos; do
+for slice in ios ios-simulator tvos tvos-simulator macos maccatalyst xros xros-simulator; do
     create_args+=(-library "$PWD/$slice/libep128emu.a" -headers "$PWD/include")
 done
 xcodebuild -create-xcframework "${create_args[@]}" -output "$PWD/libep128emu.xcframework"
