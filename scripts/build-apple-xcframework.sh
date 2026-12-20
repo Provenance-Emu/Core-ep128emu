@@ -72,7 +72,7 @@ for spec in 'iphoneos arm64-apple-ios17.0 ios' \
     read -r sdk triple slice <<< "$spec"
     build_slice "$sdk" "$triple" "$slice"
 done
-for slice in ios-simulator tvos-simulator macos maccatalyst xros xros-simulator; do
+for slice in ios-simulator tvos-simulator macos; do
     mkdir "$slice"
     xcrun lipo -create "$slice-arm64/libep128emu.a" "$slice-x86_64/libep128emu.a" -output "$slice/libep128emu.a"
 done
